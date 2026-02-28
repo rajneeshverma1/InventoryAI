@@ -1,42 +1,21 @@
 import { StickyNav } from '@/components/StickyNav'
-import { Hero } from '@/components/Hero'
-import { ProblemGrid } from '@/components/ProblemGrid'
-import { FeatureGrid } from '@/components/FeatureGrid'
-import { WorkflowComparison } from '@/components/WorkflowComparison'
-import { DashboardDemo } from '@/components/DashboardDemo'
-import { SalesVelocityChartWrapper } from '@/components/SalesVelocityChartWrapper'
-import { InventoryTable } from '@/components/InventoryTable'
-import { AIAssistantPreview } from '@/components/AIAssistantPreview'
-import { FinalCTA } from '@/components/FinalCTA'
-import { Footer } from '@/components/Footer'
+import { ArzuleHero } from '@/components/ArzuleHero'
+import { DashboardPreview } from '@/components/DashboardPreview'
 
 export default function Home() {
   return (
     <>
       <StickyNav />
-      <main className="min-h-screen bg-white pt-16">
-        <Hero />
-        <ProblemGrid />
-        <FeatureGrid />
-        <WorkflowComparison />
-        <DashboardDemo />
-
-        <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6 space-y-16">
-          <SalesVelocityChartWrapper />
-          <InventoryTable />
+      <main className="min-h-screen bg-slate-900 relative overflow-hidden">
+        {/* Content */}
+        <div className="relative z-10">
+          <ArzuleHero />
+          <DashboardPreview />
         </div>
-        </section>
 
-        <section className="py-16 bg-slate-50">
-          <div className="max-w-4xl mx-auto px-6">
-            <AIAssistantPreview />
-          </div>
-        </section>
-
-        <FinalCTA />
+        {/* Bottom Spacing */}
+        <div className="h-32" />
       </main>
-      <Footer />
     </>
   )
 }

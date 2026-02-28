@@ -5,8 +5,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'B2B-B2C SaaS',
-  description: 'Product platform',
+  title: 'Arzule - The AI Layer for Your Partner Ecosystem',
+  description: 'AI-native PRM with autonomous agents that map markets, find partners, and optimize your revenue channels.',
 }
 
 export default function RootLayout({

@@ -8,6 +8,40 @@
   }
 
   body {
-    @apply bg-white text-slate-900 antialiased;
+    @apply bg-slate-900 text-slate-100 antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Improve video rendering performance */
+  video {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent;
+  }
+
+  /* Smooth animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s ease-out forwards;
   }
 }
