@@ -1,17 +1,55 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { Button } from './ui/Button'
 import { heroPreviewItems } from '@/lib/mock-data'
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (video) {
+      video.playbackRate = 1.5 // Fast playback for dynamic feel
+      
+      const handleLoadedData = () => {
+        setIsVideoLoaded(true)
+      }
+      
+      video.addEventListener('loadeddata', handleLoadedData)
+      return () => video.removeEventListener('loadeddata', handleLoadedData)
+    }
+  }, [])
+
   return (
-    <section className="py-24 bg-slate-50">
-      <div className="grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto px-6">
+    <section className="relative py-24 bg-slate-50 overflow-hidden">
+      {/* Video Background */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className={`absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 object-cover transition-opacity duration-1000 ${
+            isVideoLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <source src="/VIDEO.mp4" type="video/mp4" />
+          <source src="/background.mp4" type="video/mp4" />
+        </video>
+        {/* Overlay for text readability */}
+        <div className="absolute inset-0 bg-slate-900/40" />
+      </div>
+
+      <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center max-w-7xl mx-auto px-6">
         <div className="space-y-8">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-slate-900">
-            Know what to reorder <span className="text-indigo-600">before you run out.</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+            Know what to reorder <span className="text-white">before you run out.</span>
           </h1>
-          <p className="text-lg text-slate-600 leading-relaxed">
+          <p className="text-lg text-white/90 leading-relaxed">
             Automated inventory tracking predicts stockouts and calculates reorder quantities using your sales data.
           </p>
           <div className="flex flex-wrap gap-4">
